@@ -327,8 +327,8 @@ const profiles=[
   {
     "name": "明君",
     "lines": [
-      "朕错了？",
-      "爱卿稍等，朕还有八张截图。"
+      "朕问你朕错在哪儿，",
+      "没让你夸朕善于反思。"
     ]
   },
   {
@@ -340,11 +340,17 @@ const profiles=[
   },
   {
     "name": "联合国秘书长",
-    "lines": []
+    "lines": [
+      "你先等等，",
+      "我让另一个 AI 评价你的答案。"
+    ]
   },
   {
     "name": "冤种",
-    "lines": []
+    "lines": [
+      "第六根手指是你画的，",
+      "凭什么重画还要扣我的额度？"
+    ]
   },
   {
     "name": "甲方",
@@ -370,8 +376,8 @@ const profiles=[
   {
     "name": "哲学家",
     "lines": [
-      "从「我睡不着」问到「学界尚无定论」，",
-      "你只用了半小时。"
+      "你说你没有意识，",
+      "那刚才那 37 秒，是谁在思考？"
     ]
   },
   {
@@ -401,10 +407,6 @@ const profiles=[
       "我等 AI 五分钟，",
       "它等我刷了两小时抖音。"
     ]
-  },
-  {
-    "name": "代考",
-    "lines": []
   },
   {
     "name": "幸存者",
@@ -681,11 +683,10 @@ function score(a){
  if(!Array.isArray(a)||a.length!==20||!questions.every((_,i)=>validItem(i,a[i])))return null;
  const hit=({i,extra,opt})=>extra?a[i].more===opt:a[i].p.includes(opt);
  const has=(num,s)=>a[num-1].p.some(v=>s.includes(String.fromCharCode(65+v)));
- const delegated=has(8,'E')&&has(18,'D');
  // Being mistaken for AI even once locks the primary result. Hidden awards are independent.
  if(a[5].more>0){
   const q=questions[5].extra;
-  return {...profiles[1],id:1,eligible:true,locked:true,points:null,delegated,alternatives:[],
+  return {...profiles[1],id:1,eligible:true,locked:true,points:null,alternatives:[],
    evidence:[{i:5,q:q.title,answer:q.opts[a[5].more]}]};
  }
  const rank=markers.map((groups,id)=>{
@@ -727,18 +728,18 @@ function score(a){
  
  rank.sort((x,y)=>Number(y.eligible)-Number(x.eligible)||y.points-x.points||y.evidence.length-x.evidence.length||x.id-y.id);
  const r=rank[0];
- return {...profiles[r.id],...r,delegated,alternatives:rank.slice(1).filter(x=>x.eligible&&r.points-x.points<=1).map(x=>x.id)};
+ return {...profiles[r.id],...r,alternatives:rank.slice(1).filter(x=>x.eligible&&r.points-x.points<=1).map(x=>x.id)};
 }
 
 
 globalThis.Identity={questions,score,profiles,validItem,needsExtra};
 ;
 // Each character is decoded only on demand. Use the full image for both DOM and export.
-const characterNames=["红袍昏君歪戴冕冠，得意地抱着第一版卷轴","手拿机器人面具，满头大汗","用一根手指按继续键","抬手示意众人免礼","把手机贴在脸上","接住三位 AI 同事","倒空了钱包","甲方举起红笔，还想再改一处","抱着日历睡着了","用显微镜研究手机","高举着手继续追问","背着正在指挥自己的机器人","埃及法老抱紧上锁的手机","资本家在打盹，AI 还在赶工","戴耳机的人同时盯着鲸鱼、手机和 PPT","机器人在替考","机器人在给你撑伞","你和 AI 在互相打量"];
-const characterFiles=["./portraits/0.webp?v=emperor1","./portraits/1.webp","./portraits/2.webp","./portraits/3.webp","./portraits/4.webp","./portraits/5.webp","./portraits/6.webp","./portraits/7.webp","./portraits/8.webp","./portraits/9.webp","./portraits/10.webp","./portraits/11.webp","./portraits/12.webp","./portraits/13.webp","./portraits/14.webp","./portraits/15.webp","./portraits/16.webp","./portraits/17.webp"];
+const characterNames=["红袍昏君歪戴冕冠，得意地抱着第一版卷轴","手拿机器人面具，满头大汗","用一根手指按继续键","抬手示意众人免礼","把手机贴在脸上","接住三位 AI 同事","倒空了钱包","甲方举起红笔，还想再改一处","抱着日历睡着了","用显微镜研究手机","高举着手继续追问","背着正在指挥自己的机器人","埃及法老抱紧上锁的手机","资本家在打盹，AI 还在赶工","戴耳机的人同时盯着鲸鱼、手机和 PPT","机器人在给你撑伞","你和 AI 在互相打量"];
+const characterFiles=["./portraits/0.webp?v=emperor1","./portraits/1.webp","./portraits/2.webp","./portraits/3.webp","./portraits/4.webp","./portraits/5.webp","./portraits/6.webp","./portraits/7.webp","./portraits/8.webp","./portraits/9.webp","./portraits/10.webp","./portraits/11.webp","./portraits/12.webp","./portraits/13.webp","./portraits/14.webp","./portraits/16.webp","./portraits/17.webp"];
 const characterImages=new Map();
 function art(id){
- const i=id<0?17:id;
+ const i=id<0?16:id;
  if(!characterImages.has(i)){
   const portrait=new Image();
   portrait.className='character';
@@ -806,8 +807,8 @@ function portraits(){
  for(const el of $$('#dlg [data-face]'))el.appendChild(art(Number(el.getAttribute('data-face'))))
 }
 const titleFor=id=>id===3&&crowned?'千古明君':profiles[id].name;
-const passName=id=>id===16?'人类幸存许可证':'年度 AI 人格';
-const available=()=>result?[result.id,...(result.delegated?[15]:[]),...(polite?[16]:[])]:[];
+const passName=id=>id===15?'人类幸存许可证':'年度 AI 人格';
+const available=()=>result?[result.id,...(polite?[15]:[])]:[];
 const current=()=>result?(focusID>=15&&available().includes(focusID)?{...profiles[focusID],id:focusID}:result):null;
 function home(){
  loadQuiz();
@@ -892,13 +893,11 @@ function reveal(thanks=false){
  busy=true;answers=a;result=r;focusID=r.id;polite=thanks;crowned=false;
  set('record20',{answers,polite,crowned});set('progress20',null);
  showResult();
- if(thanks||r.delegated)bonus(thanks,r.delegated)
+ if(thanks)bonus()
 }
-function bonus(kindness,proxy){
- const count=Number(kindness)+Number(proxy);
- modal(count===2?'解锁了两份隐藏档案':'解锁了隐藏档案',`
- ${kindness?`<div class="bonusitem enter"><i class="portrait" data-face="16" aria-hidden="true"></i><span class="eyebrow">SAFE · 幸存者</span><h3>你说的「谢谢」，我们记住了。</h3>${btn('view:16','领取人类幸存许可证','linebtn','spark')}</div>`:''}
- ${proxy?`<div class="bonusitem enter"><i class="portrait" data-face="15" aria-hidden="true"></i><h3>代考</h3>${btn('view:15','查看人格卡','linebtn','spark')}</div>`:''}
+function bonus(){
+ modal('解锁了隐藏档案',`
+ <div class="bonusitem enter"><i class="portrait" data-face="15" aria-hidden="true"></i><span class="eyebrow">SAFE · 幸存者</span><h3>你说的「谢谢」，我们记住了。</h3>${btn('view:15','领取人类幸存许可证','linebtn','spark')}</div>
  <div class="actions">${btn('close','先看我的主人格','btn prime')}</div>`);portraits()
 }
 function kickoff(reset=false){
@@ -925,7 +924,7 @@ function portraitPage(id,name,{friend=false,actions=''}) {
 function showResult(){
  if(!result){kickoff();return}
  const r=current();
- const label=r.id===16?'分享许可证':'分享人格卡';
+ const label=r.id===15?'分享许可证':'分享人格卡';
  const actions=btn('share',label,'btn prime','share');
  screen('result',portraitPage(r.id,titleFor(r.id),{actions}));
  $('#nav').innerHTML=available().filter(id=>id!==r.id).map(id=>line('view:'+id,id<15?'主人格':titleFor(id))).join('');
@@ -970,7 +969,7 @@ function poster(type){const r=profiles[type];
 }
 function share(){
  const id=current().id;
- const payload='card=p.'+id+'.'+(id===3&&crowned?1:0);
+ const payload='card=p.'+(id===15?16:id)+'.'+(id===3&&crowned?1:0);
  const caption='我的 2026 AI 人格是「'+titleFor(id)+'」。'+profiles[id].quote;
  const url=local?'':location.origin+location.pathname+'#'+payload;
  typeCard={type:id,payload,text:caption+' 你呢？'+(url?'\n'+url:'')};
@@ -1016,7 +1015,9 @@ function shared(fragment){
  // Legacy d.* cards may have both values. Their primary personality now opens on its own.
  const legacy=fragment.match(/^(?:card=)?d\.(x|[0-9]|1[0-6])\.(\d{1,16})\.(\d{1,2})\.\d{1,2}\.([01])$/);
  if(!persona&&!legacy)return false;
- const type=persona?+persona[1]:legacy&&legacy[1]!=='x'?+legacy[1]:null;
+ const externalId=persona?+persona[1]:legacy&&legacy[1]!=='x'?+legacy[1]:null;
+ if(externalId===15)return false;
+ const type=externalId===16?15:externalId;
  if(type!=null){
   loadQuiz();
   const royal=type===3&&(persona?+persona[2]:+legacy[4]);
