@@ -321,37 +321,30 @@ const profiles=[
   {
     "name": "人机",
     "lines": [
-      "我连回了十七次「继续」。",
-      "它让我证明我是真人。"
+      "Please verify you are human."
     ]
   },
   {
     "name": "明君",
     "lines": [
-      "朕也有错？",
+      "朕错了？",
       "爱卿稍等，朕还有八张截图。"
     ]
   },
   {
     "name": "纯爱战士",
     "lines": [
-      "聊天记录都能搬过去。",
-      "那它呢？"
+      "新来的 AI 什么都知道。",
+      "可那天晚上，陪我的又不是它。"
     ]
   },
   {
     "name": "联合国秘书长",
-    "lines": [
-      "GPT 选 A，豆包选 B。",
-      "我一传话，GPT 选 B，豆包选 A。"
-    ]
+    "lines": []
   },
   {
     "name": "冤种",
-    "lines": [
-      "我让 AI 看看哪些钱能省。",
-      "它圈出了自己的会员费。"
-    ]
+    "lines": []
   },
   {
     "name": "甲方",
@@ -363,29 +356,29 @@ const profiles=[
   {
     "name": "明日之星",
     "lines": [
-      "打卡软件已经改到第七版了。",
-      "主要在完善补卡功能。"
+      "你看清楚，",
+      "这份早睡计划是从明天开始的。"
     ]
   },
   {
     "name": "列文虎克",
     "lines": [
-      "你先别下结论。",
-      "给你看看他以前是怎么「嗯」的。"
+      "对方一个「嗯」，",
+      "可以推演出180种答案。"
     ]
   },
   {
     "name": "哲学家",
     "lines": [
-      "明早六点就得起。",
-      "今晚非得弄明白时间存不存在。"
+      "从「我睡不着」问到「学界尚无定论」，",
+      "你只用了半小时。"
     ]
   },
   {
     "name": "乙方",
     "lines": [
-      "我说「你帮我做一下」。",
-      "它说「好的，首先你需要……」"
+      "AI 说「只需三步」。",
+      "中间省略的四十步，全靠你自己。"
     ]
   },
   {
@@ -398,8 +391,8 @@ const profiles=[
   {
     "name": "资本家",
     "lines": [
-      "半夜惊醒，看了一眼。",
-      "还好，AI 还在干活。"
+      "我每天得睡够八小时。",
+      "不然 AI 哪有时间干活？"
     ]
   },
   {
@@ -411,10 +404,7 @@ const profiles=[
   },
   {
     "name": "代考",
-    "lines": [
-      "AI 说「剩下的请你独立完成」。",
-      "另一个 AI 说「好的」。"
-    ]
+    "lines": []
   },
   {
     "name": "幸存者",
@@ -744,8 +734,8 @@ function score(a){
 globalThis.Identity={questions,score,profiles,validItem,needsExtra};
 ;
 // Each character is decoded only on demand. Use the full image for both DOM and export.
-const characterNames=["抱着捡回来的初稿","手拿机器人面具，满头大汗","用一根手指按继续键","抬手示意众人免礼","把手机贴在脸上","接住三位 AI 同事","倒空了钱包","甲方举起红笔，还想再改一处","抱着日历睡着了","用显微镜研究手机","高举着手继续追问","背着正在指挥自己的机器人","埃及法老抱紧上锁的手机","资本家在打盹，AI 还在赶工","戴耳机的人同时盯着鲸鱼、手机和 PPT","机器人在替考","机器人在给你撑伞","你和 AI 在互相打量"];
-const characterFiles=["./portraits/0.webp","./portraits/1.webp","./portraits/2.webp","./portraits/3.webp","./portraits/4.webp","./portraits/5.webp","./portraits/6.webp","./portraits/7.webp","./portraits/8.webp","./portraits/9.webp","./portraits/10.webp","./portraits/11.webp","./portraits/12.webp","./portraits/13.webp","./portraits/14.webp","./portraits/15.webp","./portraits/16.webp","./portraits/17.webp"];
+const characterNames=["红袍昏君歪戴冕冠，得意地抱着第一版卷轴","手拿机器人面具，满头大汗","用一根手指按继续键","抬手示意众人免礼","把手机贴在脸上","接住三位 AI 同事","倒空了钱包","甲方举起红笔，还想再改一处","抱着日历睡着了","用显微镜研究手机","高举着手继续追问","背着正在指挥自己的机器人","埃及法老抱紧上锁的手机","资本家在打盹，AI 还在赶工","戴耳机的人同时盯着鲸鱼、手机和 PPT","机器人在替考","机器人在给你撑伞","你和 AI 在互相打量"];
+const characterFiles=["./portraits/0.webp?v=emperor1","./portraits/1.webp","./portraits/2.webp","./portraits/3.webp","./portraits/4.webp","./portraits/5.webp","./portraits/6.webp","./portraits/7.webp","./portraits/8.webp","./portraits/9.webp","./portraits/10.webp","./portraits/11.webp","./portraits/12.webp","./portraits/13.webp","./portraits/14.webp","./portraits/15.webp","./portraits/16.webp","./portraits/17.webp"];
 const characterImages=new Map();
 function art(id){
  const i=id<0?17:id;
@@ -816,7 +806,7 @@ function portraits(){
  for(const el of $$('#dlg [data-face]'))el.appendChild(art(Number(el.getAttribute('data-face'))))
 }
 const titleFor=id=>id===3&&crowned?'千古明君':profiles[id].name;
-const passName=id=>id===15?'考试违规处理通知书':id===16?'人类幸存许可证':'年度 AI 人格';
+const passName=id=>id===16?'人类幸存许可证':'年度 AI 人格';
 const available=()=>result?[result.id,...(result.delegated?[15]:[]),...(polite?[16]:[])]:[];
 const current=()=>result?(focusID>=15&&available().includes(focusID)?{...profiles[focusID],id:focusID}:result):null;
 function home(){
@@ -908,7 +898,7 @@ function bonus(kindness,proxy){
  const count=Number(kindness)+Number(proxy);
  modal(count===2?'解锁了两份隐藏档案':'解锁了隐藏档案',`
  ${kindness?`<div class="bonusitem enter"><i class="portrait" data-face="16" aria-hidden="true"></i><span class="eyebrow">SAFE · 幸存者</span><h3>你说的「谢谢」，我们记住了。</h3>${btn('view:16','领取人类幸存许可证','linebtn','spark')}</div>`:''}
- ${proxy?`<div class="bonusitem enter"><i class="portrait" data-face="15" aria-hidden="true"></i><span class="eyebrow">PROXY · 代考</span><h3>请替考的两位 AI 留一下。</h3>${btn('view:15','查收考试违规处理通知书','linebtn','spark')}</div>`:''}
+ ${proxy?`<div class="bonusitem enter"><i class="portrait" data-face="15" aria-hidden="true"></i><h3>代考</h3>${btn('view:15','查看人格卡','linebtn','spark')}</div>`:''}
  <div class="actions">${btn('close','先看我的主人格','btn prime')}</div>`);portraits()
 }
 function kickoff(reset=false){
@@ -925,17 +915,17 @@ function portraitPage(id,name,{friend=false,actions=''}) {
  const p=profiles[id];
  const label=friend?'好友的 AI 人格':id>=15?passName(id):'你的 AI 人格';
  return `<article class="portraitPage enter">
-   <div class="portraitLabel">${label}</div>
+   ${p.lines.length ? '<div class="portraitLabel">'+label+'</div>' : ''}
    <h1>${name}</h1>
    <div class="art" id="orb"></div>
-   <h2 class="portraitQuote">${p.lines.map(t=>'<span>'+esc(t)+'</span>').join('')}</h2>
+   ${p.lines.length ? '<h2 class="portraitQuote">'+p.lines.map(t=>'<span>'+esc(t)+'</span>').join('')+'</h2>' : ''}
    <div class="actions">${actions}</div>
  </article>`
 }
 function showResult(){
  if(!result){kickoff();return}
  const r=current();
- const label=r.id===16?'分享许可证':r.id===15?'分享通知书':'分享人格卡';
+ const label=r.id===16?'分享许可证':'分享人格卡';
  const actions=btn('share',label,'btn prime','share');
  screen('result',portraitPage(r.id,titleFor(r.id),{actions}));
  $('#nav').innerHTML=available().filter(id=>id!==r.id).map(id=>line('view:'+id,id<15?'主人格':titleFor(id))).join('');
@@ -964,14 +954,18 @@ function poster(type){const r=profiles[type];
  }
  g.fillStyle='#f6faf6';g.fillRect(0,0,1080,1440);
  panel(34,34,1012,1372,62,'#fff',edge);
+ if(r.lines.length){
  text('2026 · '+passName(type),96,113,35,green,600,520,'left');
  text('AITI',984,113,34,muted,600,335,'right');
+}
   text(titleFor(type),540,257,116,'#364938',700);
   g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";
+  if(r.lines.length){
   g.drawImage(art(type),194,381,692,692);
   setFont(53,600);
   const size=Math.min(53,Math.floor(900*53/Math.max(...r.lines.map(width))));
-  r.lines.forEach((part,i)=>text(part,540,1211+(i-.5)*size*1.55,size,ink,600,900));
+  r.lines.forEach((part,i)=>text(part,540,1211+(i-(r.lines.length-1)/2)*size*1.55,size,ink,600,900));
+  }else g.drawImage(art(type),131,425,818,818);
  return cv
 }
 function share(){
