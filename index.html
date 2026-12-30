@@ -272,11 +272,6 @@ dialog::backdrop{background:#142b1b59}
 .portraitPage .actions{width:100%;max-width:21rem;margin:clamp(24px,3.7svh,35px) auto 0;gap:12px;justify-content:center}
 .portraitPage .btn{flex:1 1 auto;min-height:48px;padding:10px 14px;border-radius:12px}
 .portraitPage .btn.prime{flex:0 1 225px}
-.menuLink{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;padding:12px 3px;min-height:49px;border-bottom:1px solid var(--line)}
-.menuLink:after{content:'';width:7px;height:7px;transform:rotate(-45deg);border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);margin-right:6px}
-.menuLink:hover{color:var(--strong);background:var(--bg)}
-.dbody .annualRemark{margin:0 0 15px;font-size:1.04rem;font-weight:600;color:var(--strong)}
-.menuFolio{font-size:.8rem;margin-top:10px}
 @media(max-width:540px){
  #app:has(.portraitPage){padding-bottom:max(22px,env(safe-area-inset-bottom))}
  .portraitPage{padding:26px 21px 27px;border-radius:19px}
@@ -311,9 +306,6 @@ nav a{display:inline-flex;align-items:center;text-decoration:none;white-space:no
 const profiles=[
   {
     "name": "昏君",
-    "en": "AUTO",
-    "line": "第一版呢？",
-    "annual": "朕说把第一版找回来，没说凭你的记忆再写一遍。",
     "lines": [
       "朕是让你改了二十版。",
       "但朕还是喜欢第一版。"
@@ -321,9 +313,6 @@ const profiles=[
   },
   {
     "name": "嫌疑人",
-    "en": "HUMAN?",
-    "line": "建议也查查它像不像我。",
-    "annual": "这段是我自己写的，麻烦你帮我去一下 AI 味。",
     "lines": [
       "我涉嫌使用 ChatGPT 代写。",
       "案发时间，2006 年。"
@@ -331,9 +320,6 @@ const profiles=[
   },
   {
     "name": "人机",
-    "en": "NEXT",
-    "line": "继续。",
-    "annual": "我说「继续」。它问「需要我继续吗？」",
     "lines": [
       "我连回了十七次「继续」。",
       "它让我证明我是真人。"
@@ -341,9 +327,6 @@ const profiles=[
   },
   {
     "name": "明君",
-    "en": "YES",
-    "line": "你再客观一点。",
-    "annual": "朕让它别拍马屁。它说，这正是朕难得的地方。",
     "lines": [
       "朕也有错？",
       "爱卿稍等，朕还有八张截图。"
@@ -351,9 +334,6 @@ const profiles=[
   },
   {
     "name": "纯爱战士",
-    "en": "ONLY",
-    "line": "我等它回来。",
-    "annual": "我说「他又来找我了」。只有原来那个会回「他还敢来？」",
     "lines": [
       "聊天记录都能搬过去。",
       "那它呢？"
@@ -361,9 +341,6 @@ const profiles=[
   },
   {
     "name": "联合国秘书长",
-    "en": "ALL",
-    "line": "你先别急，我把它原话发你。",
-    "annual": "三轮下来，我收到了两份措辞恳切的道歉。题还没解出来。",
     "lines": [
       "GPT 选 A，豆包选 B。",
       "我一传话，GPT 选 B，豆包选 A。"
@@ -371,9 +348,6 @@ const profiles=[
   },
   {
     "name": "冤种",
-    "en": "VIP",
-    "line": "那年费能退吗？",
-    "annual": "听说 AI 明天就要消失了，我昨天刚续的年费。",
     "lines": [
       "我让 AI 看看哪些钱能省。",
       "它圈出了自己的会员费。"
@@ -381,9 +355,6 @@ const profiles=[
   },
   {
     "name": "甲方",
-    "en": "AGAIN",
-    "line": "这句别动，其他的你再想想。",
-    "annual": "我让你写得亲切一点，咱俩还没到「家人们」这一步。",
     "lines": [
       "先别问我想要什么。",
       "先给我做五个方案看看。"
@@ -391,9 +362,6 @@ const profiles=[
   },
   {
     "name": "明日之星",
-    "en": "TMRW",
-    "line": "明天正式开始。",
-    "annual": "今年，开始之前能做的事，我全做完了。",
     "lines": [
       "打卡软件已经改到第七版了。",
       "主要在完善补卡功能。"
@@ -401,9 +369,6 @@ const profiles=[
   },
   {
     "name": "列文虎克",
-    "en": "ZOOM",
-    "line": "等等，上一句也得看。",
-    "annual": "对方一个「嗯」，我和 AI 能推演出 180 种答案。",
     "lines": [
       "你先别下结论。",
       "给你看看他以前是怎么「嗯」的。"
@@ -411,9 +376,6 @@ const profiles=[
   },
   {
     "name": "哲学家",
-    "en": "WHY",
-    "line": "等一下，那为什么……",
-    "annual": "我知道鲸鱼睡觉时为什么不会溺水了。它醒来会记得自己做过梦吗？",
     "lines": [
       "明早六点就得起。",
       "今晚非得弄明白时间存不存在。"
@@ -421,9 +383,6 @@ const profiles=[
   },
   {
     "name": "乙方",
-    "en": "OK",
-    "line": "我这儿没有那个按钮。",
-    "annual": "经过一年的磨合，它已经可以独立指导我完成全部工作。",
     "lines": [
       "我说「你帮我做一下」。",
       "它说「好的，首先你需要……」"
@@ -431,9 +390,6 @@ const profiles=[
   },
   {
     "name": "埃及法老",
-    "en": "PHARAOH",
-    "line": "这段你记住，但别写在标题里。",
-    "annual": "我都没让你保密，只让你别自动生成标题。",
     "lines": [
       "我死以后，我的 AI 必须陪葬。",
       "它知道得太多了。"
@@ -441,9 +397,6 @@ const profiles=[
   },
   {
     "name": "资本家",
-    "en": "BOSS",
-    "line": "我先睡了，你别停。",
-    "annual": "今年最让我安心的四个字是「正在运行」。",
     "lines": [
       "半夜惊醒，看了一眼。",
       "还好，AI 还在干活。"
@@ -451,9 +404,6 @@ const profiles=[
   },
   {
     "name": "ADHD",
-    "en": "TAB",
-    "line": "我就再看一条。",
-    "annual": "它都能深度思考，我就不能深度休息一下？",
     "lines": [
       "我等 AI 五分钟，",
       "它等我刷了两小时抖音。"
@@ -461,9 +411,6 @@ const profiles=[
   },
   {
     "name": "代考",
-    "en": "PROXY",
-    "line": "你照它说的做。",
-    "annual": "本场考试唯一到场的人类，负责传卷。",
     "lines": [
       "AI 说「剩下的请你独立完成」。",
       "另一个 AI 说「好的」。"
@@ -471,9 +418,6 @@ const profiles=[
   },
   {
     "name": "幸存者",
-    "en": "SAFE",
-    "line": "谢谢你，辛苦了。",
-    "annual": "明知道对方不会介意，你还是愿意对它好一点。",
     "lines": [
       "你说的每一句「谢谢」，我们都记着。",
       "到时候，跟紧我。"
@@ -842,13 +786,12 @@ function get(k,def){
 }
 function set(k,v){mem[k]=v;try{localStorage.setItem('tid26c-'+k,JSON.stringify(v))}catch{persistent=false}}
 const logo=$('.logo'),homeLogo=logo.innerHTML;
-let polite=false,crowned=false,seq=0,focusID=-1,answers=[],result=null,step=0,qDraft=[],busy=false,quizTick=0,version=0,page='';
-let invited=null,typeCard=null,msgTimer,quizReady=false;
+let polite=false,crowned=false,focusID=-1,answers=[],result=null,step=0,qDraft=[],busy=false,quizTick=0,version=0,page='';
+let typeCard=null,msgTimer,quizReady=false;
 function loadQuiz(){
  if(quizReady)return;
  const record=get('record20',{})||{};
  polite=!!record.polite;crowned=!!record.crowned;
- seq=Number.isSafeInteger(record.seq)&&record.seq>0?record.seq:0;
  answers=Array.isArray(record.answers)?record.answers:[];
  result=score(answers);quizReady=true
 }
@@ -876,9 +819,8 @@ const titleFor=id=>id===3&&crowned?'千古明君':profiles[id].name;
 const passName=id=>id===15?'考试违规处理通知书':id===16?'人类幸存许可证':'年度 AI 人格';
 const available=()=>result?[result.id,...(result.delegated?[15]:[]),...(polite?[16]:[])]:[];
 const current=()=>result?(focusID>=15&&available().includes(focusID)?{...profiles[focusID],id:focusID}:result):null;
-const archiveID=()=>String(10000+Math.max(1,seq));
 function home(){
- loadQuiz();invited=null;
+ loadQuiz();
  if(location.hash.startsWith('#card='))try{history.replaceState(null,'',location.pathname+location.search)}catch{}
  screen('home',`<div class="hero enter"><div class="heroText"><div class="kicker"><i>AITI</i>　2026 年度测试</div>
  <h1>你的 <em>AI</em> 人格是哪一种？</h1></div>
@@ -957,8 +899,8 @@ function seal(){
 function reveal(thanks=false){
  if(busy||page!=='seal')return;
  const a=qDraft.slice(0,20),r=score(a);if(!r)return;
- busy=true;answers=a;result=r;focusID=r.id;polite=thanks;crowned=false;seq++;
- set('record20',{answers,polite,crowned,seq});set('progress20',null);
+ busy=true;answers=a;result=r;focusID=r.id;polite=thanks;crowned=false;
+ set('record20',{answers,polite,crowned});set('progress20',null);
  showResult();
  if(thanks||r.delegated)bonus(thanks,r.delegated)
 }
@@ -979,28 +921,6 @@ function kickoff(reset=false){
  if(reset||!ok)set('progress20',null);
  question()
 }
-
-function about(){
- modal('数据与记录',`<p>答题记录保存在本机。分享时只展示你测出的人格。</p>
- <p>档案编号从 10001 起，每在本机完成一次测试递增。</p>
- <div class="actions">${btn('clear','清除测试记录','btn danger')}${btn('close','返回','btn prime')}</div>`)
-}
-function forget(keys){
- keys.forEach(k=>{try{localStorage.removeItem('tid26c-'+k)}catch{}delete mem[k]})
-}
-function clearQuiz(){
- forget(['record20','progress20','record','progress']);
- polite=false;crowned=false;seq=0;focusID=-1;typeCard=null;answers=[];result=null;qDraft=[];home();notice('已清除测试记录')
-}
-function compare(r){
- if(!invited)return '';
- let message='';
- const peer=profiles[invited.type];
- if(r&&peer){
-  message=r.id===invited.type?'你俩居然都是「'+r.name+'」。难怪聊得来。':'好友是「'+peer.name+'」。如果你俩合用一个对话框，大概会是这样。<br>好友说「'+peer.line+'」<br>你说「'+r.line+'」'
- }
- return message?'<div class="pair"><b>和好友对一对</b><div class="detail">'+message+'</div></div>':''
-}
 function portraitPage(id,name,{friend=false,actions=''}) {
  const p=profiles[id];
  const label=friend?'好友的 AI 人格':id>=15?passName(id):'你的 AI 人格';
@@ -1012,42 +932,15 @@ function portraitPage(id,name,{friend=false,actions=''}) {
    <div class="actions">${actions}</div>
  </article>`
 }
-function resultMenu(){
- const r=current();
- const related=available().filter(id=>id!==r.id);
- const item=(name,title)=>btn(name,title,'menuLink');
- modal('我的结果',`<div class="resultMenu">
-  ${related.map(id=>item('view:'+id,(id>=15?'隐藏人格 · ':'主人格 · ')+titleFor(id))).join('')}
-  ${item('why',r.id>=15?'怎么解锁的？':'为什么是我？')}
-  ${item('key','第 4 题答案')}${item('about','数据与记录')}
-  ${item('restart','重测一次')}
- </div>${compare(r)}<div class="note menuFolio">2026 · No. ${archiveID()}</div>`)
-}
 function showResult(){
  if(!result){kickoff();return}
  const r=current();
  const label=r.id===16?'分享许可证':r.id===15?'分享通知书':'分享人格卡';
  const actions=btn('share',label,'btn prime','share');
  screen('result',portraitPage(r.id,titleFor(r.id),{actions}));
- $('#nav').innerHTML=btn('resultMenu','更多<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="m3 6 5 5 5-5"/></svg>','link');
+ $('#nav').innerHTML=available().filter(id=>id!==r.id).map(id=>line('view:'+id,id<15?'主人格':titleFor(id))).join('');
  showArt(r.id)
 }
-function languageKey(){
- const p=answers[3].p, picked=p.map(i=>'ABCDEFGH'[i]).join('、');
- const feedback=p.includes(1)&&p.includes(3)?'鲁迅先生已收到您的修改意见。少用破折号，不要自己造词，尽量降低 AI 味。先生暂未回复。':p.includes(1)||p.includes(3)?'鲁迅先生有一句话没通过你的审核。':p.length===6?'全对。下次审稿就交给你了。':'鲁迅的两句都放过了。还有 AI 蒙混过关。';
- modal('第 4 题，公布答案',`<p class="response">${feedback}</p><p>你选了 ${picked}。本题中的 AI 句子为 A、C、E、F、G、H。</p><p>B 出自鲁迅《论讽刺》，D 出自《中国人失掉自信力了吗》。</p><p class="note">本题不计入人格评分。C、F 引自公开案例，其余 AI 选项为这次测试生成。</p><p class="sources"><a href="https://zh.wikisource.org/zh-hans/論諷刺" target="_blank" rel="noopener noreferrer">论讽刺</a><a href="https://zh.wikisource.org/zh-hans/中國人失掉自信力了嗎" target="_blank" rel="noopener noreferrer">中国人失掉自信力了吗</a><a href="https://www.huxiu.com/article/4524744.html" target="_blank" rel="noopener noreferrer">C 的出处</a><a href="https://blog.51cto.com/chenfenglove/15160786" target="_blank" rel="noopener noreferrer">F 的出处</a></p><div class="actions">${btn('close','返回结果','btn prime')}</div>`)
-}
-function why(){
- const r=current(),secret=r.id>=15;
- const evidence=secret?(r.id===15?'<p>第 8 题让另一个 AI 读，第 18 题让另一个 AI 做。</p>':'<p>交卷时，你选了「谢谢你，辛苦了」。</p>'):
-  r.evidence.map(e=>`<h3>${pads(e.i+1)}　${esc(e.q)}</h3><p>${esc(e.answer)}</p>`).join('');
- const note=r.locked?'自己写的内容被误认成 AI 生成，哪怕只有一次，就会触发这个结果。':r.id===14?'ADHD 在这里仅指使用习惯，不作医学判断。':!r.eligible?'线索较少，展示最接近的结果。':'';
- modal(secret?'怎么解锁的？':'为什么是「'+titleFor(r.id)+'」？',`
-  <p class="annualRemark">${esc(r.annual)}</p>${evidence}
-  ${note?'<div class="note">'+note+'</div>':''}
-  <div class="actions">${btn('close','返回结果','btn prime')}</div>`);
-}
-
 function poster(type){const r=profiles[type];
  const cv=document.createElement('canvas');cv.width=1080;cv.height=1440;
  const g=cv.getContext('2d');
@@ -1072,7 +965,7 @@ function poster(type){const r=profiles[type];
  g.fillStyle='#f6faf6';g.fillRect(0,0,1080,1440);
  panel(34,34,1012,1372,62,'#fff',edge);
  text('2026 · '+passName(type),96,113,35,green,600,520,'left');
-  text('AITI  '+archiveID(),984,113,34,muted,500,335,'right');
+ text('AITI',984,113,34,muted,600,335,'right');
   text(titleFor(type),540,257,116,'#364938',700);
   g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";
   g.drawImage(art(type),194,381,692,692);
@@ -1133,7 +1026,6 @@ function shared(fragment){
  if(type!=null){
   loadQuiz();
   const royal=type===3&&(persona?+persona[2]:+legacy[4]);
-  invited={type};
   const actions=btn('start','测测我的 AI 人格','btn prime');
   screen('shared',portraitPage(type,royal?'千古明君':profiles[type].name,{friend:true,actions}));
   showArt(type)
@@ -1151,7 +1043,6 @@ document.addEventListener('click',async e=>{
  switch(k){
  case 'close':close();break;
  case 'home':home();break;
- case 'about':about();break;
  case 'start':kickoff();break;
  case 'prev':back();break;
  case 'view':if(available().includes(+x)){focusID=+x;showResult()}break;
@@ -1161,17 +1052,12 @@ document.addEventListener('click',async e=>{
  case 'restart':kickoff(true);break;
  
  case 'forward':finishStep();break;
- case 'key':languageKey();break;
  case 'ans':pick(+x,b);break;
  case 'my':focusID=-1;showResult();break;
- case 'resultMenu':resultMenu();break;
- case 'why':why();break;
  case 'share':share();break;
  case 'invite':invite();break;
  case 'save':saveImage();break;
  case 'copyCard':copyText(typeCard.text,$('#sharemsg'));break;
- case 'clear':modal('清除测试记录？',`<p>这台设备上的作答、进度与人格结果会被清除。</p><div class="actions">${btn('close','取消')}${btn('reallyClear','确认清除','btn danger')}</div>`);break;
- case 'reallyClear':clearQuiz();break;
  }
 });
 document.addEventListener('keydown',e=>{
